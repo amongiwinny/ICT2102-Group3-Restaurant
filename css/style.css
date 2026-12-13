@@ -1,0 +1,418 @@
+
+/* =========================================
+   GOLDEN SPOON RESTAURANT
+   ICT 2102 - GROUP 3
+   ASSIGNMENT 4: CSS STYLING
+========================================= */
+
+
+/* 1. GENERAL PAGE STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fffaf2;
+    color: #333333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+
+/* 2. HEADER STYLING */
+
+header {
+    background-color: #4b2415;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    color: #f5c45e;
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+header p {
+    margin: 5px 0;
+}
+
+
+/* 3. NAVIGATION STYLING */
+
+nav {
+    background-color: #71391f;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffd166;
+    text-decoration: underline;
+}
+
+
+/* 4. MAIN CONTENT */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 10px;
+}
+
+section {
+    background-color: white;
+    margin-bottom: 25px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 5. HEADINGS */
+
+h2 {
+    color: #71391f;
+    border-bottom: 2px solid #e7b44b;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #9a572c;
+}
+
+
+/* 6. GENERAL LINK STYLING */
+
+a {
+    color: #71391f;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #9a572c;
+    text-decoration: underline;
+}
+
+footer a {
+    color: #ffd166;
+}
+
+
+/* 7. FOOD LISTS */
+
+ul, ol {
+    padding-left: 30px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+
+/* 8. REUSABLE CLASS SELECTORS */
+
+/* Used for individual menu items */
+.menu-item {
+    background-color: #fffaf2;
+    border: 1px solid #e7d5c0;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+/* Used for special meals and offers */
+.special {
+    background-color: #fff3cd;
+    border-left: 5px solid #e7b44b;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+/* Used for restaurant services */
+.service {
+    background-color: #f5f1eb;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+    border: 1px solid #d6c4ae;
+}
+
+
+/* 9. UNIQUE ID SELECTORS */
+
+/* Welcome section */
+#welcome {
+    border-top: 4px solid #e7b44b;
+}
+
+/* Featured calculator section */
+#calculator {
+    border: 2px solid #e7b44b;
+}
+
+/* Slideshow image */
+#slideImage {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+
+/* 10. IMAGE STYLING */
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 5px;
+}
+
+
+/* 11. TABLE STYLING */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #d6c4ae;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #71391f;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #fffaf2;
+}
+
+tr:hover {
+    background-color: #fff0d5;
+}
+
+
+/* 12. FORM STYLING */
+
+form {
+    width: 100%;
+}
+
+fieldset {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid #d6c4ae;
+    border-radius: 8px;
+    background-color: #fffdf9;
+}
+
+legend {
+    font-weight: bold;
+    color: #71391f;
+    padding: 5px 10px;
+}
+
+label {
+    display: inline-block;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid #c9b9a8;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #9a572c;
+    box-shadow: 0 0 4px rgba(154, 87, 44, 0.3);
+}
+
+
+/* 13. RADIO BUTTONS AND CHECKBOXES */
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.option {
+    display: block;
+    margin: 10px 0;
+    font-weight: normal;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* 14. BUTTON STYLING */
+
+button {
+    padding: 12px 22px;
+    margin: 8px 5px 8px 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.submit-button {
+    background-color: #4b2415;
+    color: white;
+}
+
+.submit-button:hover {
+    background-color: #71391f;
+}
+
+.reset-button {
+    background-color: #dddddd;
+    color: #222222;
+}
+
+.reset-button:hover {
+    background-color: #bbbbbb;
+}
+
+
+/* 15. INFORMATION NOTES AND OFFERS */
+
+.note {
+    background-color: #fff3cd;
+    padding: 15px;
+    border-left: 4px solid #e7b44b;
+    border-radius: 4px;
+}
+
+
+/* 16. MULTIMEDIA STYLING */
+
+.media-section {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #fffaf2;
+    border: 1px solid #e7d5c0;
+    border-radius: 8px;
+}
+
+audio {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 15px 0 25px;
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    margin: 15px 0;
+    border-radius: 8px;
+}
+
+
+/* 17. FOOTER STYLING */
+
+footer {
+    background-color: #4b2415;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer h2,
+footer h3 {
+    color: #f5c45e;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+
+/* 18. MOBILE RESPONSIVENESS */
+
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    main {
+        width: 95%;
+        padding: 8px;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    nav {
+        padding: 10px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+
+    button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+}
