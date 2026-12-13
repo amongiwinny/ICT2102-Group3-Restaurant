@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Reservation | Golden Spoon Restaurant</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        header, footer {
+            background-color: #263b2b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav {
+            background-color: #e6a23c;
+            padding: 14px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #222;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 8px;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        fieldset {
+            margin-bottom: 20px;
+            padding: 18px;
+            border: 1px solid #bbb;
+            border-radius: 6px;
+        }
+
+        legend {
+            font-weight: bold;
+            color: #263b2b;
+            padding: 5px;
+        }
+
+        label {
+            display: inline-block;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .option {
+            display: block;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 12px 20px;
+            margin: 8px 5px 8px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit-button {
+            background-color: #263b2b;
+            color: white;
+        }
+
+        .reset-button {
+            background-color: #ddd;
+            color: #222;
+        }
+
+        .media-section {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f1f1f1;
+        }
+
+        audio, video {
+            display: block;
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        .note {
+            background-color: #fff3cd;
+            padding: 12px;
+            border-left: 4px solid #e6a23c;
+        }
+
+        footer a {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Golden Spoon Restaurant</h1>
+    <p>Good Food, Great Taste, Excellent Service!</p>
+    <p>Online Table Reservation System</p>
+</header>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="order.html">Place an Order</a> |
+    <a href="reservation.html">Reserve a Table</a> |
+    <a href="feedback.html">Feedback</a>
+</nav>
+
+<main>
+
+    <h2>Reserve a Table</h2>
+
+    <p>
+        Plan your visit to Golden Spoon Restaurant by completing
+        the table reservation form below.
+    </p>
+
+    <p class="note">
+        This is an academic demonstration form. Submitting it does
+        not yet create a confirmed restaurant reservation.
+    </p>
+
+    <form action="#" method="get">
+
+        <fieldset>
+            <legend>1. Customer Details</legend>
+
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName"
+                   placeholder="Enter your full name" required>
+
+            <label for="phone">Telephone Number:</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="e.g. 0700000000"
+                   pattern="[0-9+ ]{9,15}" required>
+
+            <label for="reservationEmail">Email Address:</label>
+            <input type="email" id="reservationEmail"
+                   name="email" placeholder="example@email.com" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>2. Reservation Details</legend>
+
+            <label for="reservationDate">Reservation Date:</label>
+            <input type="date" id="reservationDate"
+                   name="reservationDate" required>
+
+            <label for="reservationTime">Reservation Time:</label>
+            <input type="time" id="reservationTime"
+                   name="reservationTime" required>
+
+            <label for="people">Number of People:</label>
+            <input type="number" id="people" name="people"
+                   min="1" max="20" value="2" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>3. Seating Preference</legend>
+
+            <p>Where would you prefer to sit?</p>
+
+            <label class="option">
+                <input type="radio" name="seating"
+                       value="Indoor seating" required>
+                Indoor seating
+            </label>
+
+            <label class="option">
+                <input type="radio" name="seating"
+                       value="Outdoor seating">
+                Outdoor seating
+            </label>
+
+            <label class="option">
+                <input type="radio" name="seating"
+                       value="Private section">
+                Private section
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>4. Special Requirements</legend>
+
+            <p>Select any special requirements that apply:</p>
+
+            <label class="option">
+                <input type="checkbox" name="requirements"
+                       value="Birthday celebration">
+                Birthday celebration
+            </label>
+
+            <label class="option">
+                <input type="checkbox" name="requirements"
+                       value="Business meeting">
+                Business meeting
+            </label>
+
+            <label class="option">
+                <input type="checkbox" name="requirements"
+                       value="Child-friendly table">
+                Child-friendly table
+            </label>
+
+            <label class="option">
+                <input type="checkbox" name="requirements"
+                       value="Wheelchair-accessible space">
+                Wheelchair-accessible space
+            </label>
+
+            <label class="option">
+                <input type="checkbox" name="requirements"
+                       value="Special decoration">
+                Special decoration
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>5. Additional Information</legend>
+
+            <label for="additionalInfo">
+                Enter any other information about your reservation:
+            </label>
+
+            <textarea id="additionalInfo" name="additionalInfo"
+                      rows="5"
+                      placeholder="Enter any additional requirements here..."></textarea>
+        </fieldset>
+
+        <button type="submit" class="submit-button">
+            Submit Reservation
+        </button>
+
+        <button type="reset" class="reset-button">
+            Clear Form
+        </button>
+
+    </form>
+
+    <section class="media-section">
+        <h2>Restaurant Audio Introduction</h2>
+
+        <p>
+            Listen to an introduction to Golden Spoon Restaurant
+            and the services presented in this project.
+        </p>
+
+        <audio controls>
+    <source src="media/restaurant-intro.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+</audio>
+
+        <h2>Restaurant Video Tour</h2>
+
+        <p>
+            Watch a video showing the restaurant environment,
+            food preparation or cooking activities.
+        </p>
+
+        <video controls width="600">
+            <source src="media/restaurant-tour.mp4" type="video/mp4">
+            Your browser does not support the video element.
+        </video>
+    </section>
+
+    <p>
+        <a href="index.html">Return to the Homepage</a>
+    </p>
+
+</main>
+
+<footer>
+    <h3>Golden Spoon Restaurant</h3>
+    <p>Kaliro, Uganda</p>
+    <p>ICT 2102 - Web Development Group 3 Project</p>
+    <p>&copy; 2026 Golden Spoon Restaurant.</p>
+</footer>
+
+</body>
+</html>
