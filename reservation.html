@@ -16,10 +16,10 @@
     <p>Online Table Reservation System</p>
 </header>
 
-<nav>
-    <a href="index.html">Home</a> |
-    <a href="order.html">Place an Order</a> |
-    <a href="reservation.html">Reserve a Table</a> |
+<nav class="main-navigation">
+    <a href="index.html">Home</a>
+    <a href="order.html">Place an Order</a>
+    <a href="reservation.html">Reserve a Table</a>
     <a href="feedback.html">Feedback</a>
 </nav>
 
@@ -37,8 +37,9 @@
         not yet create a confirmed restaurant reservation.
     </p>
 
-    <form action="#" method="get">
+   <form action="#" method="get" class="reservation-form">
 
+    <div class="reservation-form-grid">
         <fieldset>
             <legend>1. Customer Details</legend>
 
@@ -143,6 +144,9 @@
                       rows="5"
                       placeholder="Enter any additional requirements here..."></textarea>
         </fieldset>
+                </div>
+
+        <div class="form-buttons">
 
         <button type="submit" class="submit-button">
             Submit Reservation
@@ -151,7 +155,7 @@
         <button type="reset" class="reset-button">
             Clear Form
         </button>
-
+        </div>
     </form>
 
     <section class="media-section">

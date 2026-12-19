@@ -23,18 +23,20 @@
 
         <p>Fresh Food, Happy Customers, Memorable Experiences.</p>
 
-     <nav>
-    <a href="#home">Home</a> |
-    <a href="#about">About Us</a> |
-    <a href="#menu">Menu</a> |
-    <a href="#offers">Offers</a> |
-    <a href="#gallery">Gallery</a> |
-    <a href="#calculator">Order Calculator</a> |
-    <a href="order.html">Place an Order</a> |
-    <a href="reservation.html">Reserve a Table</a> |
-    <a href="feedback.html">Feedback</a> |
+     
+<nav class="main-navigation">
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#menu">Menu</a>
+    <a href="#offers">Offers</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#calculator">Order Calculator</a>
+    <a href="order.html">Place an Order</a>
+    <a href="reservation.html">Reserve a Table</a>
+    <a href="feedback.html">Feedback</a>
     <a href="#contact">Contact</a>
 </nav>
+
 
     </header>
 
@@ -45,7 +47,12 @@
         <!-- TASK 2: WELCOME / HOME SECTION -->
         <!-- ====================================== -->
 
-        <section id="welcome">
+        
+<section id="welcome">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
 
             <h2>Welcome to Golden Spoon Restaurant</h2>
 
@@ -67,16 +74,21 @@
                 affordable prices and excellent customer service.</strong>
             </p>
 
-            <img src="images/restaurant.jpg"
-                 alt="Golden Spoon Restaurant dining and food display"
-                 width="500">
-
-            <p>
-                <a href="#menu">Explore Our Menu</a> |
+            <div class="hero-links">
+                <a href="#menu">Explore Our Menu</a>
                 <a href="#contact">Contact Us</a>
-            </p>
+            </div>
 
-        </section>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/restaurant.jpg"
+                 alt="Golden Spoon Restaurant dining and food display">
+        </div>
+
+    </div>
+
+</section>
 
 
         <!-- ====================================== -->
@@ -127,31 +139,105 @@
         <!-- TASK 3: UNORDERED LIST - MENU -->
         <!-- ====================================== -->
 
-        <section id="menu">
+       
+<section id="menu">
 
-            <h2>Our Food Menu</h2>
+    <h2>Our Food Menu</h2>
 
-            <p>
-                Explore some of the meals and refreshments
-                available on our proposed restaurant menu.
-            </p>
+    <p>
+        Explore some of the meals and refreshments
+        available on our proposed restaurant menu.
+    </p>
 
-            <ul>
-    <li class="menu-item">Chicken and Chips</li>
-    <li class="menu-item">Beef Stew and Rice</li>
-    <li class="menu-item">Vegetable Rice</li>
-    <li class="menu-item">Matooke with Groundnut Sauce</li>
-    <li class="menu-item">Chicken Pilau</li>
-    <li class="menu-item">Fried Fish</li>
-    <li class="menu-item">Rolex</li>
-    <li class="menu-item">Fresh Fruit Juice</li>
-    <li class="menu-item">Fruit Salad</li>
-    <li class="menu-item">Tea and Chapati</li>
-    <li class="menu-item">Eggs and Toast</li>
-    <li class="menu-item">Milkshake</li>
-</ul>
+    <div class="menu-grid">
 
-        </section>
+        <div class="menu-card">
+            <img src="images/food1.jpg" alt="Chicken and chips">
+            <h3>Chicken and Chips</h3>
+            <p>Delicious chicken served with crispy golden chips.</p>
+            <p class="meal-price">UGX 18,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food2.jpg" alt="Beef stew and rice">
+            <h3>Beef Stew and Rice</h3>
+            <p>Tender beef stew served with freshly prepared rice.</p>
+            <p class="meal-price">UGX 12,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food3.jpg" alt="Vegetable rice">
+            <h3>Vegetable Rice</h3>
+            <p>Flavourful rice mixed with fresh vegetables.</p>
+            <p class="meal-price">UGX 8,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food4.jpg" alt="Matooke with groundnut sauce">
+            <h3>Matooke with Groundnut Sauce</h3>
+            <p>Traditional Ugandan matooke served with rich groundnut sauce.</p>
+            <p class="meal-price">UGX 10,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food5.jpg" alt="Chicken pilau">
+            <h3>Chicken Pilau</h3>
+            <p>Spiced rice prepared with chicken and aromatic ingredients.</p>
+            <p class="meal-price">UGX 15,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food6.jpg" alt="Fried fish">
+            <h3>Fried Fish</h3>
+            <p>Well-prepared fried fish served as a satisfying meal.</p>
+            <p class="meal-price">UGX 20,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food1.jpg" alt="Rolex">
+            <h3>Rolex</h3>
+            <p>A popular Ugandan snack made with eggs and chapati.</p>
+            <p class="meal-price">UGX 5,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food2.jpg" alt="Fresh fruit juice">
+            <h3>Fresh Fruit Juice</h3>
+            <p>Refreshing juice prepared from fresh fruits.</p>
+            <p class="meal-price">UGX 4,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food3.jpg" alt="Fruit salad">
+            <h3>Fruit Salad</h3>
+            <p>A refreshing mixture of assorted fresh fruits.</p>
+            <p class="meal-price">UGX 6,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food4.jpg" alt="Tea and chapati">
+            <h3>Tea and Chapati</h3>
+            <p>A simple breakfast or snack served with hot tea.</p>
+            <p class="meal-price">UGX 5,000</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food5.jpg" alt="Eggs and toast">
+            <h3>Eggs and Toast</h3>
+            <p>Eggs served with freshly toasted bread.</p>
+            <p class="meal-price">Price to be confirmed</p>
+        </div>
+
+        <div class="menu-card">
+            <img src="images/food6.jpg" alt="Milkshake">
+            <h3>Milkshake</h3>
+            <p>A chilled and creamy milk-based refreshment.</p>
+            <p class="meal-price">Price to be confirmed</p>
+        </div>
+
+    </div>
+
+</section>
 
 
         <!-- ====================================== -->
@@ -321,7 +407,7 @@
                 The following table displays sample meals,
                 categories, portions, prices and availability.
             </p>
-
+        <div class="table-wrapper">    
             <table border="1" cellpadding="8">
 
                 <thead>
@@ -419,7 +505,7 @@
                 </tbody>
 
             </table>
-
+        </div>
             <p>
                 Note: These are sample academic project prices,
                 not verified restaurant selling prices.
@@ -664,41 +750,38 @@
 
         <section id="contact">
 
-            <h2>Opening Hours and Customer Information</h2>
+    <h2>Opening Hours and Customer Information</h2>
 
+    <div class="contact-grid">
+
+        <div class="contact-card">
             <h3>Our Location</h3>
+            <p>Golden Spoon Restaurant, Kaliro, Uganda.</p>
+        </div>
 
-            <p>
-                Golden Spoon Restaurant, Kaliro, Uganda.
-            </p>
-
+        <div class="contact-card">
             <h3>Opening Hours</h3>
-
             <p>Monday to Sunday: 8:00 AM - 9:00 PM</p>
+        </div>
 
+        <div class="contact-card">
             <h3>Takeaway Services</h3>
+            <p>Customers can request takeaway meals and arrange collection from the restaurant.</p>
+        </div>
 
-            <p class="service">
-                Customers can request takeaway meals and
-                arrange collection from the restaurant.
-            </p>
-
+        <div class="contact-card">
             <h3>Delivery Information</h3>
+            <p>Delivery arrangements can be discussed directly with the restaurant.</p>
+        </div>
 
-            <p class="service">
-                Delivery arrangements can be discussed
-                directly with the restaurant.
-            </p>
-
+        <div class="contact-card">
             <h3>Payment Information</h3>
+            <p>Payment arrangements should be confirmed with restaurant staff before placing an order.</p>
+        </div>
 
-            <p class="service">
-                Payment arrangements should be confirmed
-                with restaurant staff before placing an order.
-            </p>
+    </div>
 
-        </section>
-
+</section>
 
         <!-- ====================================== -->
         <!-- TASK 13: EMAIL AND TELEPHONE LINKS -->

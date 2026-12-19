@@ -17,10 +17,10 @@
     <p>Online Food Ordering System</p>
 </header>
 
-<nav>
-    <a href="index.html">Home</a> |
-    <a href="order.html">Place an Order</a> |
-    <a href="reservation.html">Reserve a Table</a> |
+<nav class="main-navigation">
+    <a href="index.html">Home</a>
+    <a href="order.html">Place an Order</a>
+    <a href="reservation.html">Reserve a Table</a>
     <a href="feedback.html">Feedback</a>
 </nav>
 
@@ -38,7 +38,9 @@
         demonstration form and does not yet send orders to a restaurant.
     </p>
 
-    <form action="#" method="get">
+    <fo<form action="#" method="get" class="order-form">
+
+    <div class="order-form-grid">rm action="#" method="get">
 
         <fieldset>
             <legend>1. Customer Information</legend>
@@ -185,6 +187,10 @@
             <input type="date" id="orderDate" name="orderDate" required>
         </fieldset>
 
+       </div>
+
+    <div class="form-buttons">
+
         <button type="submit" class="submit-button">
             Submit Food Order
         </button>
@@ -193,7 +199,9 @@
             Clear Form
         </button>
 
-    </form>
+    </div>
+
+</form>
 
     <p>
         <a href="index.html">Return to the Homepage</a>
