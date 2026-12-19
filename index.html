@@ -587,84 +587,70 @@
             </table>
 
         </section>
+       
+<!-- ====================================== -->
+<!-- TASK 10 AND 19-27: INTERACTIVE ORDER SYSTEM -->
+<!-- ====================================== -->
 
+<section id="calculator">
 
-        <!-- ====================================== -->
-        <!-- TASK 10: CUSTOMER ORDER CALCULATOR -->
-        <!-- ====================================== -->
+    <h2>Golden Spoon Interactive Order System</h2>
 
-        <section id="calculator">
+    <p>
+        Explore our menu, select your favourite meal,
+        enter your details and calculate your order.
+    </p>
 
-            <h2>Customer Order Calculator</h2>
+    <h3>Available Menu Items</h3>
 
-            <p>
-                Use this calculator to estimate the total
-                cost of your restaurant order.
-            </p>
+    <!-- JavaScript will display menu items here -->
+    <div id="menuItemsDisplay"></div>
 
-            <form onsubmit="calculateOrder(event)">
+    <h3>Place Your Order</h3>
 
-                <p>
-                    <label for="meal">Select Your Meal:</label>
+   <form id="orderForm" novalidate>
+        <p>
+            <label for="customerName">Customer Name:</label>
+            <input type="text" id="customerName"
+                   placeholder="Enter your full name" required>
+        </p>
 
-                    <select id="meal" required>
+        <p>
+            <label for="meal">Select Your Meal:</label>
+            <select id="meal" required>
+                <option value="">Choose a meal</option>
+            </select>
+        </p>
 
-                        <option value="18000">
-    Chicken and Chips - UGX 18,000
-</option>
+        <p>
+            <label for="quantity">Enter Quantity:</label>
+            <input type="number" id="quantity"
+                   min="1" step="1" value="1" required>
+        </p>
 
-                        <option value="12000">
-                            Beef and Rice - UGX 12,000
-                        </option>
+        <button type="button" id="previewOrderButton">
+            Preview Order
+        </button>
 
-                        <option value="8000">
-                            Vegetable Rice - UGX 8,000
-                        </option>
+        <button type="submit">
+            Confirm Order
+        </button>
 
-                        <option value="10000">
-                            Matooke and Groundnut - UGX 10,000
-                        </option>
+    </form>
 
-                        <option value="15000">
-                            Chicken Pilau - UGX 15,000
-                        </option>
+    <h3>Selected Order</h3>
 
-                        <option value="20000">
-                            Fried Fish - UGX 20,000
-                        </option>
+    <div id="selectedOrder">
+        Your selected meal and quantity will appear here.
+    </div>
 
-                        <option value="5000">
-                            Rolex - UGX 5,000
-                        </option>
+    <h3>Order Summary and Confirmation</h3>
 
-                    </select>
+    <div id="result">
+        Your order summary will appear here.
+    </div>
 
-                </p>
-
-                <p>
-                    <label for="quantity">Enter Quantity:</label>
-
-                    <input type="number"
-                           id="quantity"
-                           min="1"
-                           step="1"
-                           value="1"
-                           required>
-                </p>
-
-                <button type="submit">
-                    Calculate Order
-                </button>
-
-            </form>
-
-            <h3>Order Summary</h3>
-
-            <p id="result">
-                Your order total will appear here.
-            </p>
-
-        </section>
+</section>
 
 
         <!-- ====================================== -->
@@ -860,6 +846,199 @@
     <!-- ====================================== -->
 
     <script>
+        
+// ======================================
+// TASK 19 AND 20: MENU ARRAY AND LOOP
+// ======================================
+
+// Create an array containing menu items as objects
+const menuItems = [
+    {
+        id: "chicken-chips",
+        name: "Chicken and Chips",
+        price: 18000
+    },
+    {
+        id: "beef-rice",
+        name: "Beef and Rice",
+        price: 12000
+    },
+    {
+        id: "vegetable-rice",
+        name: "Vegetable Rice",
+        price: 8000
+    },
+    {
+        id: "matooke-groundnut",
+        name: "Matooke and Groundnut",
+        price: 10000
+    },
+    {
+        id: "chicken-pilau",
+        name: "Chicken Pilau",
+        price: 15000
+    },
+    {
+        id: "fried-fish",
+        name: "Fried Fish",
+        price: 20000
+    },
+    {
+        id: "rolex",
+        name: "Rolex",
+        price: 5000
+    }
+];
+
+// Get the menu display area and meal dropdown
+const menuDisplay = document.getElementById("menuItemsDisplay");
+const mealSelect = document.getElementById("meal");
+
+// Use a loop to display menu items and prices
+menuItems.forEach(function(item) {
+
+    // Create a paragraph for each menu item
+    const menuParagraph = document.createElement("p");
+
+    menuParagraph.textContent =
+        item.name + " - UGX " + item.price.toLocaleString("en-UG");
+
+    menuDisplay.appendChild(menuParagraph);
+
+    // Add each menu item to the selection dropdown
+    const option = document.createElement("option");
+
+    option.value = item.id;
+    option.textContent =
+        item.name + " - UGX " + item.price.toLocaleString("en-UG");
+
+    mealSelect.appendChild(option);
+
+});
+    
+// ======================================
+// TASK 21: DISPLAY SELECTED ORDER
+// ======================================
+
+// Get the required HTML elements
+const quantityInput = document.getElementById("quantity");
+const selectedOrder = document.getElementById("selectedOrder");
+const previewButton = document.getElementById("previewOrderButton");
+// ======================================
+// TASK 22 AND 23: SUBTOTAL CALCULATION
+// ======================================
+
+function calculateSubtotal(itemPrice, quantity) {
+
+    const subtotal = itemPrice * quantity;
+
+    return subtotal;
+
+}
+// Function to display the selected meal and quantity
+function displaySelectedOrder() {
+
+    const selectedMealId = mealSelect.value;
+    const quantity = Number(quantityInput.value);
+
+    // Find the selected meal in the menu array
+    const selectedItem = menuItems.find(function(item) {
+        return item.id === selectedMealId;
+    });
+
+    // Check whether a meal has been selected
+    if (!selectedItem) {
+        selectedOrder.textContent = "Please select a meal.";
+        return;
+    }
+
+    // Check whether quantity is greater than zero
+    if (!Number.isInteger(quantity) || quantity <= 0) {
+        selectedOrder.textContent = "Please enter a valid quantity.";
+        return;
+    }
+
+   // Calculate the subtotal
+const subtotal = calculateSubtotal(selectedItem.price, quantity);
+
+// Display the selected meal, quantity and subtotal
+selectedOrder.textContent =
+    "Selected Meal: " + selectedItem.name +
+    " | Quantity: " + quantity +
+    " | Subtotal: UGX " + subtotal.toLocaleString("en-UG");
+}
+
+// Respond when the customer changes the selected meal
+mealSelect.addEventListener("change", displaySelectedOrder);
+
+// Respond when the customer changes the quantity
+quantityInput.addEventListener("input", displaySelectedOrder);
+
+// Respond when the customer clicks Preview Order
+previewButton.addEventListener("click", displaySelectedOrder);
+
+// ======================================
+// TASK 24-27: ORDER VALIDATION AND CONFIRMATION
+// ======================================
+
+// Get the customer name and order form
+const customerNameInput = document.getElementById("customerName");
+const orderForm = document.getElementById("orderForm");
+const orderResult = document.getElementById("result");
+
+// Handle order form submission
+orderForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    // Get customer information
+    const customerName = customerNameInput.value.trim();
+    const selectedMealId = mealSelect.value;
+    const quantity = Number(quantityInput.value);
+
+    // Find the selected menu item
+    const selectedItem = menuItems.find(function(item) {
+        return item.id === selectedMealId;
+    });
+
+    // Validate customer name
+    if (customerName === "") {
+
+        orderResult.textContent =
+            "Please enter your customer name.";
+
+    }
+
+    // Validate meal selection
+    else if (!selectedItem) {
+
+        orderResult.textContent =
+            "Please select a meal before confirming your order.";
+
+    }
+
+    // Validate quantity
+    else if (!Number.isInteger(quantity) || quantity <= 0) {
+
+        orderResult.textContent =
+            "Please enter a valid quantity greater than zero.";
+
+    }
+
+    // If all inputs are valid, calculate and confirm order
+    else {
+
+        const total = calculateSubtotal(selectedItem.price, quantity);
+
+        orderResult.textContent =
+            "ORDER CONFIRMED! " +
+            "Customer: " + customerName +
+            " | Meal: " + selectedItem.name +
+            " | Quantity: " + quantity +
+            " | Total Amount: UGX " + total.toLocaleString("en-UG");
+    }
+
+});
 
         // AUTOMATIC IMAGE GALLERY
 
@@ -947,43 +1126,7 @@
 
         setInterval(nextSlide, 5000);
 
-
-        // CUSTOMER ORDER CALCULATOR
-
-        function calculateOrder(event) {
-
-            event.preventDefault();
-
-            const mealPrice = Number(
-                document.getElementById("meal").value
-            );
-
-            const quantity = Number(
-                document.getElementById("quantity").value
-            );
-
-            const total = mealPrice * quantity;
-
-            const result = document.getElementById("result");
-
-            if (
-                !Number.isFinite(quantity) ||
-                !Number.isInteger(quantity) ||
-                quantity < 1
-            ) {
-
-                result.textContent =
-                    "Please enter a valid quantity of at least 1.";
-
-                return;
-
-            }
-
-            result.textContent =
-                "Total Order: UGX " +
-                total.toLocaleString("en-UG");
-
-        }
+        
 
     </script>
 
